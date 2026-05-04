@@ -1,0 +1,119 @@
+import java.util.*;
+import java.text.*;
+
+public class MathBattle
+{
+    public static void main (String args[])
+    {
+        new MathBattle ();
+    }
+
+    public MathBattle ()
+    {
+        Scanner sc = new Scanner(System.in);
+
+        //your strength and HP
+        int strength = 1;
+        int HP = 25;
+
+        //enemy strength and HP
+        int enemyStrength = 1;
+        int enemyHP = 25;
+
+        //count of rounds
+        int round = 1;
+
+        System.out.println ("Welcome to the Math Battle. \nTo win, you must be fast.");
+
+
+        while (HP > 0 && enemyHP > 0)
+        {
+            System.out.println ("\n* * * Round " + round + " * * *\n");
+
+            //New question
+            int a = (int) (Math.random () * 5) + 1;
+            int b = (int) (Math.random () * 5) + 1;
+
+            System.out.println ("What is " + a + " + " + b + "? ");
+
+            //Start the timer
+            Date now, end;
+            now = new Date ();
+            int sec1 = now.getSeconds ();
+            int min1 = now.getMinutes ();
+
+            
+            int ans = sc.nextInt();
+
+            //End the timer
+            end = new Date ();
+            int sec2 = end.getSeconds ();
+            int min2 = end.getMinutes ();
+
+            if (ans == a + b)
+            {
+                //Calculate time, add to strength
+                int elapsed_sec = (min2 * 60 + sec2) - (min1 * 60 + sec1);
+                if (elapsed_sec < 1)
+                    strength += 5;
+                else if (elapsed_sec < 2)
+                    strength += 4;
+                else if (elapsed_sec < 4)
+                    strength += 3;
+                else if (elapsed_sec < 6)
+                    strength += 2;
+
+                System.out.println ("\nThat took you " + elapsed_sec + " seconds.");
+                System.out.println ("Your strength is now: " + strength);
+            }
+            else
+            {
+                System.out.println ("\nIncorrect.");
+                System.out.println ("Your strength remains: " + strength);
+            }
+
+     
+            int n = (int) (Math.random () * 5) + 1;
+            if (n < 1)
+                enemyStrength += 5;
+            else if (n < 2)
+                enemyStrength += 4;
+            else if (n < 4)
+                enemyStrength += 3;
+            else if (n < 6)
+                enemyStrength += 2;
+
+            System.out.println ("\nThe enemy took " + n + " seconds.");
+            System.out.println ("Enemy strength is now: " + enemyStrength);
+
+     
+            System.out.println ("\nYou and the enemy battle!!");
+            int damage = (int) (Math.random () * 5) + 1;
+            int enemyDamage = (int) (Math.random () * 5) + 1;
+
+            HP = HP - enemyStrength - damage;
+            enemyHP = enemyHP - strength - enemyDamage;
+            round++;
+
+            System.out.println ("\nYour HP is now: " + HP);
+            System.out.println ("Enemy HP is now: " + enemyHP);
+
+            //pause before continuing
+            System.out.println ("\nPress <Enter> to continue.");
+            sc.nextLine(); // consume leftover newline
+            sc.nextLine(); // wait for user to press Enter
+        }
+
+    
+        if (HP >= enemyHP)
+        {
+            System.out.println ("\nYou won!!");
+        }
+        else
+        {
+            System.out.println ("\nYou lost!!");
+        }
+    }
+}
+
+
